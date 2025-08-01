@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RateMyCollage</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+       background-image: url(pang-yuhao-_kd5cxwZOK4-unsplash.jpg);
+       background-size: cover;
+       min-height: 100vh;
+       color: #fff;
+    }
+
+    nav {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h2 {
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff4081;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      animation: fadeInUp 1s ease-out;
+      text-align: center;
+    }
+
+    .hero {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    @keyframes fadeInUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    select, input, textarea, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    select, input, textarea {
+      background: #fff;
+      color: #333;
+    }
+
+    button {
+      background-color: #ff4081;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s;
+    }
+
+    button:hover {
+      background-color: #e91e63;
+      transform: scale(1.05);
+    }
+
+    .section {
+      display: none;
+      margin-top: 20px;
+    }
+
+    .visible {
+      display: block;
+    }
+
+    .feedback-display {
+      text-align: left;
+      margin-top: 30px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .feedback-entry {
+      background: rgba(255, 255, 255, 0.3);
+      margin-bottom: 15px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .feedback-entry strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .college-banner {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>RateMyCollege</h2>
+    <ul>
+      <li><a href="#" onclick="goHome()">Home</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero" id="homeSection">
+    <h1>Welcome to RateMyCollege</h1>
+    <p>Explore genuine reviews from students and share your own experience to help others choose the right college. Join the community of informed learners!</p>
+  </div>
+
+  <div class="container" id="mainContainer">
+    <select id="collegeType" onchange="showCollegeSelection()">
+      <option value="">-- Select College Type --</option>
+      <option value="govt">Government College</option>
+      <option value="private">Private College</option>
+    </select>
+
+    <div id="collegeSelection" class="section">
+      <select id="collegeList">
+        <option value="">-- Select College --</option>
+      </select>
+    </div>
+
+    <img id="collegeImage" class="college-banner section" src="Centurion_University_of_Technology_and_Management_CUTM_Bhubaneswar_2_146b146e95.jpg" alt="College Banner" style="display:none;">
+
+    <div id="feedbackDisplay" class="feedback-display section">
+      <h2>Recent Feedback</h2>
+      <div id="feedbackList"></div>
+    </div>
+
+    <div id="feedbackForm" class="section">
+      <input id="name" type="text" placeholder="Your Name" required>
+      <input id="roll" type="text" placeholder="Roll Number" required>
+      <input id="class" type="text" placeholder="Class (e.g., 1st Year BCA)" required>
+      <input id="branch" type="text" placeholder="Branch" required>
+      <select id="rating">
+        <option value="">-- Rate Your College --</option>
+        <option value="1">⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+      </select>
+      <textarea id="comment" placeholder="Your Feedback..." rows="5"></textarea>
+      <button onclick="submitFeedback()">Submit Feedback</button>
+    </div>
+  </div>
+
+  <div id="contact" class="container" style="margin-top: 40px;">
+    <h2>Contact Us</h2>
+    <p>Email: support@ratemycollege.in</p>
+    <p>Phone: +91-1234567890</p>
+  </div>
+
+  <script>
+    const collegeList = {
+      govt: ['CET Bhubaneswar', 'NIT Rourkela', 'Utkal University'],
+      private: ['Centurion University', 'KIIT University', 'Siksha O Anusandhan']
+    };
+
+    const collegeImages = {
+      'Centurion University': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/CUTM_Balasore_Campus.jpg/800px-CUTM_Balasore_Campus.jpg',
+      'KIIT University': 'https://www.kiit.ac.in/wp-content/uploads/2020/02/KIIT-Campus.jpg',
+      'Siksha O Anusandhan': 'https://www.soa.ac.in/wp-content/uploads/2022/11/SOA-Bhubaneswar.jpg',
+      'CET Bhubaneswar': 'https://upload.wikimedia.org/wikipedia/commons/9/9e/CET_Bhubaneswar_Main_Building.jpg',
+      'NIT Rourkela': 'https://www.nitrkl.ac.in/wp-content/uploads/2023/05/nit.jpg',
+      'Utkal University': 'https://upload.wikimedia.org/wikipedia/commons/2/2c/Utkal-University.jpg'
+    };
+
+    const feedbacks = [
+      {
+        name: 'Ankesh Kumar',
+        cls: '1st Year BCA',
+        branch: 'Computer Science',
+        rating: '5',
+        comment: 'Excellent faculty and practical lab sessions. Placement training is also great.',
+        college: 'Centurion University'
+      },
+      {
+        name: 'Ritika Das',
+        cls: '2nd Year BTech',
+        branch: 'Electronics',
+        rating: '4',
+        comment: 'Good environment and helpful teachers. Needs improvement in Wi-Fi.',
+        college: 'Centurion University'
+      },
+      {
+        name: 'Rohit Pradhan',
+        cls: '3rd Year BCA',
+        branch: 'IT',
+        rating: '5',
+        comment: 'Amazing infrastructure and friendly staff. Coding events are helpful.',
+        college: 'Centurion University'
+      }
+    ];
+
+    function goHome() {
+      document.getElementById('mainContainer').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showCollegeSelection() {
+      const type = document.getElementById('collegeType').value;
+      const collegeSelect = document.getElementById('collegeList');
+      const selectionDiv = document.getElementById('collegeSelection');
+      const feedbackForm = document.getElementById('feedbackForm');
+      const feedbackDisplay = document.getElementById('feedbackDisplay');
+      const collegeImage = document.getElementById('collegeImage');
+
+      if (type) {
+        selectionDiv.classList.add('visible');
+        collegeSelect.innerHTML = '<option value="">-- Select College --</option>';
+        collegeList[type].forEach(college => {
+          const option = document.createElement('option');
+          option.value = college;
+          option.textContent = college;
+          collegeSelect.appendChild(option);
+        });
+        feedbackForm.classList.remove('visible');
+        feedbackDisplay.classList.remove('visible');
+        collegeImage.style.display = 'none';
+      } else {
+        selectionDiv.classList.remove('visible');
+        feedbackForm.classList.remove('visible');
+        feedbackDisplay.classList.remove('visible');
+        collegeImage.style.display = 'none';
+      }
+    }
+
+    document.getElementById('collegeList').addEventListener('change', () => {
+      const feedbackForm = document.getElementById('feedbackForm');
+      const feedbackDisplay = document.getElementById('feedbackDisplay');
+      const college = document.getElementById('collegeList').value;
+      const collegeImage = document.getElementById('collegeImage');
+
+      if (college !== '') {
+        feedbackDisplay.classList.add('visible');
+        feedbackForm.classList.add('visible');
+        collegeImage.src = collegeImages[college] || '';
+        collegeImage.style.display = 'block';
+        showFeedbacks(college);
+      } else {
+        feedbackDisplay.classList.remove('visible');
+        feedbackForm.classList.remove('visible');
+        collegeImage.style.display = 'none';
+      }
+    });
+
+    function submitFeedback() {
+      const name = document.getElementById('name').value;
+      const roll = document.getElementById('roll').value;
+      const cls = document.getElementById('class').value;
+      const branch = document.getElementById('branch').value;
+      const rating = document.getElementById('rating').value;
+      const comment = document.getElementById('comment').value;
+      const college = document.getElementById('collegeList').value;
+
+      if (!name || !roll || !cls || !branch || !rating || !comment || !college) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      const entry = { name, cls, branch, rating, comment, college };
+      feedbacks.push(entry);
+      alert("Thank you for your feedback!");
+      showFeedbacks(college);
+    }
+
+    function showFeedbacks(college) {
+      const feedbackList = document.getElementById('feedbackList');
+      feedbackList.innerHTML = '';
+
+      const collegeFeedbacks = feedbacks.filter(fb => fb.college === college);
+      collegeFeedbacks.forEach(fb => {
+        const div = document.createElement('div');
+        div.className = 'feedback-entry';
+        div.innerHTML = `
+          <strong>${fb.name} (${fb.cls}, ${fb.branch})</strong>
+          <p>Rating: ${'⭐'.repeat(parseInt(fb.rating))}</p>
+          <p>${fb.comment}</p>
+        `;
+        feedbackList.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
