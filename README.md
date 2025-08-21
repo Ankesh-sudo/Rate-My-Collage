@@ -1,1 +1,1 @@
-# test project
+# Rate-My-Collage
